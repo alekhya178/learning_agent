@@ -1,0 +1,21 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyc
+
+# Virtual environments
+venv/
+env/
+.env
+
+# Model outputs (large binary files)
+models/
+*.zip
+
+# Training logs
+logs/
+
+# OS files
+.DS_Store
+Thumbs.db

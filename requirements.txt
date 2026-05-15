@@ -1,0 +1,9 @@
+pygame==2.5.2
+pymunk==6.6.0
+stable-baselines3[extra]==1.8.0
+gym==0.21.0
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.1.0+cpu
+pandas
+matplotlib
+imageio

@@ -1,0 +1,24 @@
+services:
+  app:
+    build: .
+    volumes:
+      - .:/app
+    environment:
+      - DISPLAY=${DISPLAY:-host.docker.internal:0}
+
+  train:
+    build: .
+    volumes:
+      - .:/app
+    environment:
+      - SDL_VIDEODRIVER=dummy
+    command: python train.py --timesteps 100000 --reward_type shaped
+
+  evaluate:
+    build: .
+    volumes:
+      - .:/app
+      - /tmp/.X11-unix:/tmp/.X11-unix
+    environment:
+      - DISPLAY=${DISPLAY:-host.docker.internal:0}
+    command: python evaluate.py --model_path models/ppo_model.zip
